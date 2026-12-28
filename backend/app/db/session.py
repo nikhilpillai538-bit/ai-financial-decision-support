@@ -36,6 +36,8 @@ def get_database_url() -> str:
     if not url or not url.strip():
         return DEFAULT_DB_URL
     url_clean = url.strip()
+    if url_clean.startswith("postgres://"):
+        url_clean = "postgresql://" + url_clean[len("postgres://"):]
     if url_clean.startswith("sqlite:///./"):
         # Resolve relative sqlite path to absolute backend path
         rel_sub = url_clean.replace("sqlite:///./", "")
