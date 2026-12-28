@@ -42,11 +42,6 @@ export default function LoginPage() {
     }
   };
 
-  const fillDemoAccount = () => {
-    setEmail("nikhilpillai538@gmail.com");
-    setPassword("password123");
-  };
-
   return (
     <div
       style={{ colorScheme: "light" }}
@@ -201,15 +196,6 @@ export default function LoginPage() {
                   <span className="text-[10px] font-extrabold tracking-widest text-slate-400 uppercase">
                     Secure Authentication
                   </span>
-                  <button
-                    type="button"
-                    onClick={fillDemoAccount}
-                    className="text-[11px] font-bold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100/80 px-2.5 py-1 rounded-full transition-colors flex items-center gap-1"
-                    title="Click to automatically fill credentials"
-                  >
-                    <Sparkles className="w-3 h-3 text-teal-600" />
-                    <span>Fill Demo</span>
-                  </button>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
                   Welcome back.
