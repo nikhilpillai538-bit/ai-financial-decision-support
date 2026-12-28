@@ -72,30 +72,47 @@ export function ErrorBanner({
   message,
   onRetry,
   onDismiss,
+  variant = "dark",
   className,
 }: {
   title?: string;
   message: string;
   onRetry?: () => void;
   onDismiss?: () => void;
+  variant?: "dark" | "light";
   className?: string;
 }) {
+  const isLight = variant === "light";
+
   return (
     <div
       className={cn(
-        "p-4 rounded-xl border border-rose-800/80 bg-rose-950/40 text-rose-200 flex items-start justify-between gap-3 shadow-sm animate-fade-in",
+        "p-4 rounded-xl border flex items-start justify-between gap-3 shadow-sm animate-fade-in",
+        isLight
+          ? "border-rose-200 bg-rose-50 text-rose-800"
+          : "border-rose-800/80 bg-rose-950/40 text-rose-200",
         className
       )}
     >
       <div className="flex items-start gap-3 flex-1">
-        <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+        <AlertCircle
+          className={cn(
+            "w-5 h-5 shrink-0 mt-0.5",
+            isLight ? "text-rose-600" : "text-rose-400"
+          )}
+        />
         <div className="flex-1 text-xs">
-          <strong className="font-bold block text-white">{title}</strong>
-          <p className="mt-0.5 opacity-90 leading-relaxed">{message}</p>
+          <strong className={cn("font-bold block", isLight ? "text-rose-950" : "text-white")}>
+            {title}
+          </strong>
+          <p className="mt-0.5 opacity-95 leading-relaxed">{message}</p>
           {onRetry && (
             <button
               onClick={onRetry}
-              className="mt-2 inline-flex items-center gap-1 font-bold text-rose-300 hover:text-white underline transition-colors"
+              className={cn(
+                "mt-2 inline-flex items-center gap-1 font-bold underline transition-colors",
+                isLight ? "text-rose-700 hover:text-rose-950" : "text-rose-300 hover:text-white"
+              )}
             >
               Retry request
             </button>
@@ -105,7 +122,10 @@ export function ErrorBanner({
       {onDismiss && (
         <button
           onClick={onDismiss}
-          className="text-rose-400 hover:text-white font-bold p-1 text-xs rounded transition-colors"
+          className={cn(
+            "font-bold p-1 text-xs rounded transition-colors",
+            isLight ? "text-rose-500 hover:text-rose-900" : "text-rose-400 hover:text-white"
+          )}
           aria-label="Dismiss"
         >
           ✕

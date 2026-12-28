@@ -48,7 +48,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBFBFA] text-slate-900 font-sans selection:bg-slate-900 selection:text-white flex flex-col justify-between">
+    <div
+      style={{ colorScheme: "light" }}
+      className="min-h-screen bg-[#FBFBFA] text-slate-900 font-sans selection:bg-slate-900 selection:text-white flex flex-col justify-between"
+    >
       {/* 1. Significa-style Minimal Top Navigation */}
       <header className="w-full border-b border-slate-200/70 bg-white/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
@@ -216,7 +219,7 @@ export default function LoginPage() {
                 </p>
               </div>
 
-              {error && <ErrorBanner message={error} onDismiss={clearError} />}
+              {error && <ErrorBanner variant="light" message={error} onDismiss={clearError} className="mb-4" />}
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
