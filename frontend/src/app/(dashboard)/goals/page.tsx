@@ -347,8 +347,8 @@ export default function GoalsPage() {
                     </strong>
                   </div>
                   <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">
-                    <span className="text-[10px] text-emerald-400 uppercase tracking-wider block font-medium">Wealth Gain</span>
-                    <strong className="text-xs font-mono font-bold text-emerald-400 block mt-0.5">
+                    <span className="text-[10px] text-emerald-700 uppercase tracking-wider block font-medium">Wealth Gain</span>
+                    <strong className="text-xs font-mono font-bold text-emerald-700 block mt-0.5">
                       {formatCurrency(fSipResult.estimated_returns, "INR")}
                     </strong>
                   </div>
@@ -435,7 +435,7 @@ export default function GoalsPage() {
                 </div>
                 <div className="flex items-center justify-between text-xs text-zinc-500">
                   <span>Compounded Interest Generated:</span>
-                  <span className="font-mono font-semibold text-emerald-400">
+                  <span className="font-mono font-semibold text-emerald-700">
                     {formatCurrency(rSipResult.estimated_returns, "INR")}
                   </span>
                 </div>
