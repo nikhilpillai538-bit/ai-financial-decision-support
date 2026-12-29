@@ -6,30 +6,22 @@
 
 @layer base {
   :root {
-    --background: #0d131f;
-    --foreground: #f1f5f9;
-    --card: #121927;
-    --card-foreground: #f8fafc;
-    --border: #22314e;
-    --accent: #06b6d4;
-  }
-
-  .light {
-    --background: #f8fafc;
-    --foreground: #0f172a;
-    --card: #ffffff;
-    --card-foreground: #0f172a;
-    --border: #e2e8f0;
-    --accent: #0891b2;
+    --background: #FBFBFA;
+    --foreground: #0A0A0B;
+    --card: #FFFFFF;
+    --card-foreground: #0A0A0B;
+    --border: #E4E4E7;
+    --muted: #71717A;
+    --accent: #0A0A0B;
   }
 
   * {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: #E4E4E7;
   }
 
   body {
-    background-color: #090d16;
-    color: #f1f5f9;
+    background-color: #FBFBFA;
+    color: #0A0A0B;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -39,6 +31,16 @@
   code, kbd, samp, pre {
     font-family: 'JetBrains Mono', monospace;
   }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7;
+  box-shadow: 0 1px 2px rgba(10, 10, 11, 0.03), 0 8px 24px -12px rgba(10, 10, 11, 0.05);
 }
 
 /* Accessible reduced-motion handling */
@@ -53,48 +55,21 @@
   }
 }
 
-/* Custom sleek fintech scrollbars */
+/* Clean light editorial scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
+  background: #F4F4F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #24324d;
+  background: #D4D4D8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b5074;
-}
-
-/* Fintech Glow & Surface Utilities */
-.fintech-glass {
-  background: rgba(18, 25, 39, 0.75);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.fintech-card-gradient {
-  background: radial-gradient(100% 100% at 50% 0%, rgba(6, 182, 212, 0.05) 0%, rgba(18, 25, 39, 0) 100%), #121927;
-}
-
-.fintech-glow-border {
-  position: relative;
-}
-
-.fintech-glow-border::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #06b6d4, #14b8a6, transparent);
-  border-radius: 9999px;
+  background: #A1A1AA;
 }

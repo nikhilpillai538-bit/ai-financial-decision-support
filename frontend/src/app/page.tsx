@@ -20,8 +20,8 @@ export default function RootPage() {
   }, [isLoading, isAuthenticated, router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#090D16]">
-      <LoadingState message="Directing to secure fintech command center..." />
+    <div className="min-h-screen flex items-center justify-center bg-[#FBFBFA]">
+      <LoadingState message="Loading FinDash Wealth OS..." />
     </div>
   );
 }

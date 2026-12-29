@@ -29,9 +29,9 @@ export function DriftComparisonBarChart({
 
   if (!items || items.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-48 text-xs text-slate-400 border border-dashed border-[#202D45] rounded-xl bg-[#0D1422]/40 p-4">
-        <span className="font-semibold text-slate-300 mb-1">No Drift Metrics Available</span>
-        <span className="text-[11px] text-slate-400">Configure target weights and holdings to evaluate portfolio drift</span>
+      <div className="flex flex-col items-center justify-center h-48 text-xs text-zinc-500 border border-dashed border-zinc-300 rounded-xl bg-[#FBFBFA] p-4">
+        <span className="font-semibold text-[#0A0A0B] mb-1">No Drift Metrics Available</span>
+        <span className="text-[11px] text-zinc-500">Configure target weights and holdings to evaluate portfolio drift</span>
       </div>
     );
   }
@@ -61,7 +61,7 @@ export function DriftComparisonBarChart({
     return (
       <div
         style={{ width: "100%", height, minHeight: height }}
-        className="flex items-center justify-center bg-[#0D1422]/40 rounded-xl animate-pulse text-xs text-slate-400"
+        className="flex items-center justify-center bg-[#FBFBFA] rounded-xl animate-pulse text-xs text-zinc-500"
       >
         Calculating target variance...
       </div>
@@ -72,12 +72,13 @@ export function DriftComparisonBarChart({
     <div style={{ width: "100%", height, minHeight: height }}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#1C283F" />
-          <XAxis dataKey="asset_class" tick={{ fontSize: 11, fill: "#64748B" }} axisLine={{ stroke: "#24334F" }} />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E4E4E7" />
+          <XAxis dataKey="asset_class" tick={{ fontSize: 11, fill: "#71717A" }} axisLine={{ stroke: "#E4E4E7" }} tickLine={false} />
           <YAxis
             tickFormatter={(val) => `${val}%`}
-            tick={{ fontSize: 11, fill: "#64748B" }}
-            axisLine={{ stroke: "#24334F" }}
+            tick={{ fontSize: 11, fill: "#71717A" }}
+            axisLine={false}
+            tickLine={false}
           />
           <Tooltip
             formatter={(val: any, name: any) => [
@@ -85,21 +86,21 @@ export function DriftComparisonBarChart({
               name === "current" ? "Current Weight" : "Target Weight",
             ]}
             contentStyle={{
-              backgroundColor: "#0C121E",
-              borderColor: "#22314E",
+              backgroundColor: "#FFFFFF",
+              borderColor: "#E4E4E7",
               borderRadius: "0.75rem",
-              color: "#F8FAFC",
+              color: "#0A0A0B",
               fontSize: "0.75rem",
-              boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)",
+              boxShadow: "0 10px 25px -5px rgba(10, 10, 11, 0.1)",
               padding: "8px 12px",
             }}
           />
           <Legend
             iconType="circle"
-            wrapperStyle={{ fontSize: "0.75rem", paddingTop: "8px", color: "#94A3B8" }}
+            wrapperStyle={{ fontSize: "0.75rem", paddingTop: "8px", color: "#52525B" }}
           />
-          <Bar dataKey="current" name="Current %" fill="#06B6D4" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="target" name="Target %" fill="#475569" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="current" name="Current %" fill="#0A0A0B" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="target" name="Target %" fill="#A1A1AA" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

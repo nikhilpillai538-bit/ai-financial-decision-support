@@ -18,17 +18,17 @@ export function SentimentDistributionChart({
 }) {
   if (total === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-6 text-xs text-slate-400 border border-dashed border-[#202D45] rounded-xl bg-[#0D1422]/40 p-4">
-        <span className="font-semibold text-slate-300 mb-1">No FinBERT Sentiment Ingested</span>
-        <span className="text-[11px] text-slate-400">Fetch live RSS feeds on Market News to score articles</span>
+      <div className="flex flex-col items-center justify-center py-6 text-xs text-zinc-500 border border-dashed border-zinc-300 rounded-xl bg-[#FBFBFA] p-4">
+        <span className="font-semibold text-[#0A0A0B] mb-1">No FinBERT Sentiment Ingested</span>
+        <span className="text-[11px] text-zinc-500">Fetch live RSS feeds on Market News to score articles</span>
       </div>
     );
   }
 
   const labelColors = {
-    bullish: "text-emerald-300 bg-emerald-950/60 border-emerald-800/80",
-    bearish: "text-rose-300 bg-rose-950/60 border-rose-800/80",
-    neutral: "text-slate-300 bg-slate-800/60 border-slate-700/80",
+    bullish: "text-emerald-700 bg-emerald-50 border-emerald-200",
+    bearish: "text-rose-700 bg-rose-50 border-rose-200",
+    neutral: "text-zinc-700 bg-zinc-100 border-zinc-200",
   };
 
   const badgeColor =
@@ -37,18 +37,18 @@ export function SentimentDistributionChart({
   return (
     <div className="space-y-3.5">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-slate-400 font-medium">
+        <span className="text-xs text-zinc-500 font-medium">
           Market FinBERT Stance:
         </span>
         <span
-          className={`text-[11px] px-3 py-0.5 rounded-full font-bold uppercase tracking-wider border ${badgeColor}`}
+          className={`text-[10.5px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider border ${badgeColor}`}
         >
           {overallLabel}
         </span>
       </div>
 
       {/* Segmented Bar */}
-      <div className="h-3.5 w-full rounded-full overflow-hidden flex bg-[#0A0E18] p-0.5 border border-[#1E2C44]">
+      <div className="h-3 w-full rounded-full overflow-hidden flex bg-zinc-100 p-0.5 border border-[#E4E4E7]">
         {positive > 0 && (
           <div
             style={{ width: `${positive}%` }}
@@ -59,7 +59,7 @@ export function SentimentDistributionChart({
         {neutral > 0 && (
           <div
             style={{ width: `${neutral}%` }}
-            className="bg-slate-500 h-full transition-all"
+            className="bg-zinc-400 h-full transition-all"
             title={`Neutral: ${neutral}%`}
           />
         )}
@@ -73,18 +73,18 @@ export function SentimentDistributionChart({
       </div>
 
       {/* Legend & Percentages */}
-      <div className="flex items-center justify-between text-xs text-slate-300 pt-1 flex-wrap gap-2">
+      <div className="flex items-center justify-between text-xs text-zinc-700 pt-1 flex-wrap gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-xs" />
-          <span className="font-medium">Positive: {formatPercentage(positive)}</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+          <span className="font-medium font-mono">Positive: {formatPercentage(positive)}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block shadow-xs" />
-          <span className="font-medium">Neutral: {formatPercentage(neutral)}</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-zinc-400 inline-block" />
+          <span className="font-medium font-mono">Neutral: {formatPercentage(neutral)}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block shadow-xs" />
-          <span className="font-medium">Negative: {formatPercentage(negative)}</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
+          <span className="font-medium font-mono">Negative: {formatPercentage(negative)}</span>
         </div>
       </div>
     </div>

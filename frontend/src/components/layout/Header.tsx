@@ -1,12 +1,27 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth/AuthContext";
-import { LogOut, Menu, User as UserIcon, ShieldCheck, Activity, Clock } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { LogOut, Menu, ShieldCheck } from "lucide-react";
+
+const PAGE_TITLES: Record<string, string> = {
+  "/overview": "Executive Overview",
+  "/transactions": "Transactions Ledger",
+  "/cash-flow": "Cash Flow Forecast",
+  "/emergency-fund": "Emergency Runway",
+  "/portfolio": "Portfolios & Holdings",
+  "/optimization": "MPT Optimization",
+  "/simulations": "Stress & Monte Carlo",
+  "/goals": "Financial Goals & SIP",
+  "/news": "FinBERT Market News",
+  "/assistant": "AI Decision Assistant",
+  "/settings": "Settings & Diagnostics",
+};
 
 export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   const { user, logout } = useAuth();
+  const pathname = usePathname();
   const [currentTime, setCurrentTime] = useState<string>("");
 
   useEffect(() => {
@@ -18,6 +33,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
           minute: "2-digit",
           second: "2-digit",
           hour12: false,
+          timeZone: "UTC",
         }) + " UTC"
       );
     };
@@ -26,69 +42,56 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
     return () => clearInterval(interval);
   }, []);
 
+  const matchedTitle =
+    Object.entries(PAGE_TITLES).find(
+      ([path]) => pathname === path || (path !== "/overview" && pathname.startsWith(path))
+    )?.[1] || "Wealth Command";
+
   return (
-    <header className="h-16 md:h-20 bg-[#0A0F1A]/95 backdrop-blur-md border-b border-[#1B273E] px-4 md:px-8 flex items-center justify-between shrink-0 sticky top-0 z-10 shadow-sm transition-all">
-      {/* Left side: Mobile Toggle & System Context */}
-      <div className="flex items-center gap-3.5">
+    <header className="h-14 md:h-16 bg-[#FBFBFA]/95 backdrop-blur-md border-b border-[#E4E4E7] px-4 md:px-7 flex items-center justify-between gap-4 shrink-0 sticky top-0 z-10">
+      {/* Left: Mobile toggle + Route title + Status pill */}
+      <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onMenuClick}
-          className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors"
+          className="md:hidden p-2 rounded-full text-zinc-600 hover:text-[#0A0A0B] hover:bg-zinc-100 transition-colors"
           aria-label="Toggle navigation menu"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/40 border border-cyan-800/50 text-cyan-300 text-xs font-semibold">
-            <Activity className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-            <span>Fintech AI Command Center</span>
-          </div>
+        <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#0A0A0B] whitespace-nowrap truncate">
+          {matchedTitle}
+        </span>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 font-medium border-l border-slate-800 pl-3">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="truncate">Deterministic Analytics · Non-Custodial</span>
-          </div>
-        </div>
+        <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          Real-time Ingest
+        </span>
+
+        {currentTime && (
+          <span className="text-xs text-zinc-400 font-mono hidden xl:inline whitespace-nowrap tabular-nums">
+            {currentTime}
+          </span>
+        )}
       </div>
 
-      {/* Right side: Telemetry & Authenticated User Profile */}
-      <div className="flex items-center gap-3 sm:gap-5">
-        {currentTime && (
-          <div className="hidden xl:flex items-center gap-1.5 text-xs text-slate-400 font-mono bg-[#0D1422] px-2.5 py-1 rounded-lg border border-slate-800">
-            <Clock className="w-3 h-3 text-cyan-400" />
-            <span>{currentTime}</span>
-          </div>
-        )}
+      {/* Right: Non-custodial badge + Sign out pill */}
+      <div className="flex items-center gap-2.5 shrink-0">
+        <span className="hidden lg:inline-flex items-center gap-1.5 text-xs text-zinc-500 font-medium pr-2">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          Deterministic · Non-Custodial
+        </span>
 
         {user ? (
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2.5 bg-[#0F1728] border border-[#21304A] py-1 px-2.5 sm:py-1.5 sm:px-3 rounded-xl shadow-xs">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-teal-500 text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center shadow-xs">
-                {user.email ? user.email.charAt(0).toUpperCase() : <UserIcon className="w-4 h-4" />}
-              </div>
-              <div className="hidden md:flex flex-col text-left">
-                <span className="text-xs font-bold text-slate-100 max-w-[170px] truncate leading-tight">
-                  {user.email}
-                </span>
-                <span className="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Verified Identity
-                </span>
-              </div>
-            </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={logout}
-              className="border-slate-800 text-slate-300 hover:text-rose-400 hover:border-rose-900/60 hover:bg-rose-950/30 text-xs font-medium gap-1.5 py-1.5 px-3 rounded-xl transition-all"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline-block">Sign out</span>
-            </Button>
-          </div>
+          <button
+            onClick={logout}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-rose-50 border border-[#E4E4E7] hover:border-rose-200 text-xs font-semibold text-zinc-700 hover:text-rose-700 whitespace-nowrap transition-colors cursor-pointer"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign out</span>
+          </button>
         ) : (
-          <div className="text-xs text-slate-400 font-medium">Session Terminated</div>
+          <span className="text-xs text-zinc-400 font-medium">Session Terminated</span>
         )}
       </div>
     </header>

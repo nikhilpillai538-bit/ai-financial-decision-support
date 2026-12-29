@@ -51,11 +51,11 @@ export default function CashFlowPage() {
   return (
     <div className="space-y-6 sm:space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="pb-2 border-b border-[#1A263D]">
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+      <div className="pb-4 border-b border-[#E4E4E7]">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0A0B]">
           30-Day Cash Flow Forecast
         </h1>
-        <p className="text-xs sm:text-sm text-slate-400 mt-1 font-medium">
+        <p className="text-xs sm:text-sm text-zinc-500 mt-1 font-normal">
           Deterministic projection of liquidity, estimated daily inflows, and recurring outflows.
         </p>
       </div>
@@ -73,7 +73,7 @@ export default function CashFlowPage() {
           title="Starting Balance"
           value={formatCurrency(forecast?.opening_balance || forecast?.starting_balance, "INR")}
           subtitle="Baseline liquid cash balance"
-          icon={<Calendar className="w-5 h-5 text-slate-300" />}
+          icon={<Calendar className="w-4 h-4" />}
           variant="default"
         />
 
@@ -81,7 +81,7 @@ export default function CashFlowPage() {
           title="Projected Ending Balance"
           value={formatCurrency(forecast?.projected_closing_balance || forecast?.projected_ending_balance, "INR")}
           subtitle={`Net change: ${formatCurrency(netFlow, "INR", { showPlusSign: true })}`}
-          icon={netFlow >= 0 ? <ArrowUpRight className="w-5 h-5 text-emerald-400" /> : <ArrowDownRight className="w-5 h-5 text-rose-400" />}
+          icon={netFlow >= 0 ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
           variant={netFlow >= 0 ? "success" : "danger"}
         />
 
@@ -89,7 +89,7 @@ export default function CashFlowPage() {
           title="Projected Minimum"
           value={formatCurrency(forecast?.projected_minimum_balance || "0", "INR")}
           subtitle={`Lowest date: ${forecast?.lowest_projected_date ? formatDate(forecast.lowest_projected_date) : "—"}`}
-          icon={<AlertTriangle className="w-5 h-5 text-amber-400" />}
+          icon={<AlertTriangle className="w-4 h-4" />}
           variant={minBalance < 0 ? "danger" : "default"}
         />
 
@@ -97,7 +97,7 @@ export default function CashFlowPage() {
           title="Forecast Horizon"
           value={`${forecast?.forecast_days || 30} Days`}
           subtitle="Daily projection granularity"
-          icon={<TrendingUp className="w-5 h-5 text-cyan-400" />}
+          icon={<TrendingUp className="w-4 h-4" />}
           variant="brand"
         />
       </div>
@@ -123,12 +123,12 @@ export default function CashFlowPage() {
       <Card>
         <CardHeader>
           <div className="flex items-center gap-2.5">
-            <Info className="w-5 h-5 text-cyan-400" />
+            <Info className="w-4 h-4 text-[#0A0A0B]" />
             <CardTitle>Model Assumptions & Notes</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
-          <ul className="space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside font-medium leading-relaxed">
+          <ul className="space-y-2 text-xs sm:text-sm text-zinc-600 list-disc list-inside leading-relaxed">
             {forecast?.assumptions && forecast.assumptions.length > 0 ? (
               forecast.assumptions.map((asm, idx) => <li key={idx}>{asm}</li>)
             ) : (

@@ -162,17 +162,17 @@ export default function GoalsPage() {
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#202D45] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E4E4E7] pb-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0B]">
               Investment Goals & SIP Calculators
             </h1>
-            <Badge variant="cyan" className="font-mono text-[10px] uppercase tracking-wider">
+            <Badge variant="default" className="font-mono text-[10px] uppercase tracking-wider">
               Planning Engine
             </Badge>
           </div>
-          <p className="text-sm text-slate-400 mt-1.5 font-normal">
+          <p className="text-sm text-zinc-500 mt-1.5 font-normal">
             Track milestone progress, run forward and reverse compound SIP projections, and simulate asset glide paths.
           </p>
         </div>
@@ -192,11 +192,11 @@ export default function GoalsPage() {
       {/* Goals List Section */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-white flex items-center gap-2.5">
-            <Target className="w-5 h-5 text-cyan-400" />
+          <h2 className="text-lg font-bold text-[#0A0A0B] flex items-center gap-2.5">
+            <Target className="w-5 h-5 text-[#0A0A0B]" />
             <span>Active Financial Milestones</span>
           </h2>
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-zinc-500">
             {goals.length} {goals.length === 1 ? "Goal Configured" : "Goals Configured"}
           </span>
         </div>
@@ -207,7 +207,7 @@ export default function GoalsPage() {
           <EmptyState
             title="No investment goals yet"
             description="Create your first goal (e.g. Retirement, Child Education, Down Payment) to track monthly SIP requirements."
-            icon={<Target className="w-8 h-8 text-cyan-400" />}
+            icon={<Target className="w-8 h-8 text-[#0A0A0B]" />}
             action={
               <Button variant="primary" size="sm" onClick={() => setIsGoalModalOpen(true)}>
                 Create First Goal
@@ -222,46 +222,46 @@ export default function GoalsPage() {
               const progressPct = Math.min(100, Math.round((current / target) * 100));
 
               return (
-                <Card key={g.id} className="relative flex flex-col justify-between overflow-hidden group hover:border-cyan-500/40 transition-all duration-200">
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-teal-400 to-transparent" />
+                <Card key={g.id} className="relative flex flex-col justify-between overflow-hidden group hover:border-[#0A0A0B] transition-all duration-200">
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-[#0A0A0B]" />
                   <CardHeader className="pb-3 pt-5">
                     <div className="flex items-start justify-between gap-2">
-                      <CardTitle className="text-sm font-bold text-white truncate max-w-[200px]">
+                      <CardTitle className="text-sm font-bold text-[#0A0A0B] truncate max-w-[200px]">
                         {g.name}
                       </CardTitle>
                       <button
                         onClick={() => handleDeleteGoal(g.id)}
-                        className="text-slate-500 hover:text-rose-400 p-1 rounded-md hover:bg-rose-500/10 transition-colors"
+                        className="text-zinc-400 hover:text-rose-600 p-1 rounded-md hover:bg-rose-50 transition-colors"
                         title="Delete Goal"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                    <CardDescription className="text-xs text-slate-400">
-                      Target Date: <span className="font-mono text-slate-300">{formatDate(g.target_date)}</span>
+                    <CardDescription className="text-xs text-zinc-500">
+                      Target Date: <span className="font-mono text-zinc-700">{formatDate(g.target_date)}</span>
                     </CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4 text-xs">
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-slate-400">
+                      <div className="flex justify-between text-zinc-500">
                         <span className="font-medium">Progress</span>
-                        <span className="font-mono font-bold text-cyan-400">{progressPct}%</span>
+                        <span className="font-mono font-bold text-[#0A0A0B]">{progressPct}%</span>
                       </div>
-                      <div className="h-2 w-full bg-[#0A0F1D] border border-[#202D45] rounded-full overflow-hidden">
+                      <div className="h-2 w-full bg-zinc-100 border border-[#E4E4E7] rounded-full overflow-hidden">
                         <div
                           style={{ width: `${progressPct}%` }}
-                          className="h-full bg-gradient-to-r from-cyan-500 to-teal-400 rounded-full transition-all duration-500"
+                          className="h-full bg-[#0A0A0B] rounded-full transition-all duration-500"
                         />
                       </div>
-                      <div className="flex justify-between font-mono text-[11px] text-slate-400 pt-0.5">
-                        <span>Funded: <strong className="text-white">{formatCurrency(g.current_amount, "INR")}</strong></span>
-                        <span>Goal: <strong className="text-slate-300">{formatCurrency(g.target_amount, "INR")}</strong></span>
+                      <div className="flex justify-between font-mono text-[11px] text-zinc-500 pt-0.5">
+                        <span>Funded: <strong className="text-[#0A0A0B]">{formatCurrency(g.current_amount, "INR")}</strong></span>
+                        <span>Goal: <strong className="text-zinc-700">{formatCurrency(g.target_amount, "INR")}</strong></span>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[#202D45] flex justify-between items-center text-xs">
-                      <span className="text-slate-400">Planned Monthly SIP:</span>
-                      <span className="font-mono font-bold text-teal-300">
+                    <div className="pt-3 border-t border-[#E4E4E7] flex justify-between items-center text-xs">
+                      <span className="text-zinc-500">Planned Monthly SIP:</span>
+                      <span className="font-mono font-bold text-emerald-700">
                         {formatCurrency(g.planned_monthly_contribution, "INR")}
                       </span>
                     </div>
@@ -279,10 +279,10 @@ export default function GoalsPage() {
         <Card className="flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-cyan-400" />
-              <CardTitle className="text-base text-white">Forward SIP Projection Calculator</CardTitle>
+              <Calculator className="w-4 h-4 text-[#0A0A0B]" />
+              <CardTitle className="text-base text-[#0A0A0B]">Forward SIP Projection Calculator</CardTitle>
             </div>
-            <CardDescription className="text-slate-400 text-xs">
+            <CardDescription className="text-zinc-500 text-xs">
               Project compound terminal wealth and total return with optional annual step-up.
             </CardDescription>
           </CardHeader>
@@ -338,29 +338,29 @@ export default function GoalsPage() {
             </form>
 
             {fSipResult && (
-              <div className="pt-4 border-t border-[#202D45] space-y-4">
+              <div className="pt-4 border-t border-[#E4E4E7] space-y-4">
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="p-2.5 bg-[#0A0F1D] border border-[#202D45] rounded-xl">
-                    <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-medium">Invested</span>
-                    <strong className="text-xs font-mono font-bold text-white block mt-0.5">
+                  <div className="p-2.5 bg-[#FBFBFA] border border-[#E4E4E7] rounded-xl">
+                    <span className="text-[10px] text-zinc-500 uppercase tracking-wider block font-medium">Invested</span>
+                    <strong className="text-xs font-mono font-bold text-[#0A0A0B] block mt-0.5">
                       {formatCurrency(fSipResult.total_invested, "INR")}
                     </strong>
                   </div>
-                  <div className="p-2.5 bg-[#0A0F1D] border border-emerald-500/20 rounded-xl">
+                  <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl">
                     <span className="text-[10px] text-emerald-400 uppercase tracking-wider block font-medium">Wealth Gain</span>
                     <strong className="text-xs font-mono font-bold text-emerald-400 block mt-0.5">
                       {formatCurrency(fSipResult.estimated_returns, "INR")}
                     </strong>
                   </div>
-                  <div className="p-2.5 bg-[#0A0F1D] border border-cyan-500/20 rounded-xl">
-                    <span className="text-[10px] text-cyan-400 uppercase tracking-wider block font-medium">Future Value</span>
-                    <strong className="text-xs font-mono font-bold text-cyan-300 block mt-0.5">
+                  <div className="p-2.5 bg-zinc-900 border border-[#0A0A0B] rounded-xl">
+                    <span className="text-[10px] text-zinc-300 uppercase tracking-wider block font-medium">Future Value</span>
+                    <strong className="text-xs font-mono font-bold text-white block mt-0.5">
                       {formatCurrency(fSipResult.future_value, "INR")}
                     </strong>
                   </div>
                 </div>
 
-                <div className="bg-[#0A0F1D] border border-[#202D45] rounded-xl p-3">
+                <div className="bg-[#FBFBFA] border border-[#E4E4E7] rounded-xl p-3">
                   <SIPGrowthChart schedule={fSipResult.schedule} height={200} currency="INR" />
                 </div>
               </div>
@@ -372,10 +372,10 @@ export default function GoalsPage() {
         <Card className="flex flex-col">
           <CardHeader>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-teal-400" />
-              <CardTitle className="text-base text-white">Reverse SIP Target Solver</CardTitle>
+              <TrendingUp className="w-4 h-4 text-[#0A0A0B]" />
+              <CardTitle className="text-base text-[#0A0A0B]">Reverse SIP Target Solver</CardTitle>
             </div>
-            <CardDescription className="text-slate-400 text-xs">
+            <CardDescription className="text-zinc-500 text-xs">
               Determine the exact monthly capital required to reach a specific financial target corpus.
             </CardDescription>
           </CardHeader>
@@ -420,20 +420,20 @@ export default function GoalsPage() {
             </form>
 
             {rSipResult && (
-              <div className="p-4 rounded-xl bg-[#0A0F1D] border border-cyan-500/30 space-y-3">
+              <div className="p-4 rounded-xl bg-[#FBFBFA] border border-[#E4E4E7] space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-slate-300">
+                  <span className="text-xs font-medium text-zinc-600">
                     Required Monthly Contribution:
                   </span>
-                  <span className="text-lg font-mono font-extrabold text-cyan-300">
+                  <span className="text-lg font-mono font-extrabold text-[#0A0A0B]">
                     {formatCurrency(rSipResult.required_monthly_investment, "INR")}/mo
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-[#202D45]">
+                <div className="flex items-center justify-between text-xs text-zinc-500 pt-2 border-t border-[#E4E4E7]">
                   <span>Total Capital Outlay:</span>
-                  <span className="font-mono font-semibold text-white">{formatCurrency(rSipResult.total_invested, "INR")}</span>
+                  <span className="font-mono font-semibold text-[#0A0A0B]">{formatCurrency(rSipResult.total_invested, "INR")}</span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-400">
+                <div className="flex items-center justify-between text-xs text-zinc-500">
                   <span>Compounded Interest Generated:</span>
                   <span className="font-mono font-semibold text-emerald-400">
                     {formatCurrency(rSipResult.estimated_returns, "INR")}
@@ -450,14 +450,14 @@ export default function GoalsPage() {
         <CardHeader>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Compass className="w-4 h-4 text-cyan-400" />
-              <CardTitle className="text-base text-white">Risk-Aware Investment Glide Path</CardTitle>
+              <Compass className="w-4 h-4 text-[#0A0A0B]" />
+              <CardTitle className="text-base text-[#0A0A0B]">Risk-Aware Investment Glide Path</CardTitle>
             </div>
             <div className="flex items-center gap-2">
               <select
                 value={glideYears}
                 onChange={(e) => setGlideYears(e.target.value)}
-                className="px-3 py-1.5 text-xs bg-[#0E1524] border border-[#202D45] rounded-lg text-slate-200 focus:outline-none focus:ring-1 focus:ring-cyan-500 font-mono"
+                className="px-3 py-1.5 text-xs bg-white border border-zinc-300 rounded-lg text-[#0A0A0B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B] font-mono"
               >
                 <option value="5">5 Years Horizon</option>
                 <option value="10">10 Years Horizon</option>
@@ -469,13 +469,13 @@ export default function GoalsPage() {
               </Button>
             </div>
           </div>
-          <CardDescription className="text-slate-400 text-xs">
+          <CardDescription className="text-zinc-500 text-xs">
             Systematic derisking schedule that progressively shifts asset allocation from equities toward debt and cash as the horizon nears.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {glideMilestones.length === 0 ? (
-            <div className="py-8 text-center text-xs text-slate-400 bg-[#0A0F1D] border border-dashed border-[#202D45] rounded-xl">
+            <div className="py-8 text-center text-xs text-zinc-500 bg-[#FBFBFA] border border-dashed border-[#E4E4E7] rounded-xl">
               Select an investment horizon and click &ldquo;Generate Milestones&rdquo; to preview asset allocation transitions.
             </div>
           ) : (
@@ -483,27 +483,27 @@ export default function GoalsPage() {
               {glideMilestones.map((m, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-xl border border-[#202D45] bg-[#0A0F1D] space-y-2.5"
+                  className="p-3.5 rounded-xl border border-[#E4E4E7] bg-[#FBFBFA] space-y-2.5"
                 >
-                  <div className="flex justify-between items-center text-xs font-bold text-white">
+                  <div className="flex justify-between items-center text-xs font-bold text-[#0A0A0B]">
                     <span className="font-mono">{m.years_to_horizon} Yrs Remaining</span>
-                    <Badge variant="cyan" className="text-[10px]">Stage {idx + 1}</Badge>
+                    <Badge variant="outline" className="text-[10px]">Stage {idx + 1}</Badge>
                   </div>
                   <div className="space-y-1.5 text-xs font-mono">
-                    <div className="flex justify-between text-cyan-400">
+                    <div className="flex justify-between text-[#0A0A0B]">
                       <span>Equity:</span>
                       <span className="font-bold">{formatPercentage(parseFloat(m.equity_weight) * 100)}</span>
                     </div>
-                    <div className="flex justify-between text-teal-400">
+                    <div className="flex justify-between text-emerald-700">
                       <span>Debt:</span>
                       <span className="font-bold">{formatPercentage(parseFloat(m.debt_weight) * 100)}</span>
                     </div>
-                    <div className="flex justify-between text-emerald-400">
+                    <div className="flex justify-between text-zinc-500">
                       <span>Cash:</span>
                       <span className="font-bold">{formatPercentage(parseFloat(m.cash_weight) * 100)}</span>
                     </div>
                   </div>
-                  <p className="text-[10px] text-slate-400 leading-tight pt-1 border-t border-[#202D45]">{m.description}</p>
+                  <p className="text-[10px] text-zinc-500 leading-tight pt-1.5 border-t border-[#E4E4E7]">{m.description}</p>
                 </div>
               ))}
             </div>

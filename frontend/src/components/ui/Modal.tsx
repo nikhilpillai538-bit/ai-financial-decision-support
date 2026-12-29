@@ -44,7 +44,7 @@ export function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity animate-fade-in"
+        className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity animate-fade-in"
         onClick={onClose}
       />
 
@@ -53,24 +53,24 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         className={cn(
-          "relative w-full bg-[#111827] rounded-2xl shadow-2xl border border-[#202D45] p-5 sm:p-6 z-10 animate-slide-up",
+          "relative w-full bg-white rounded-3xl shadow-2xl border border-[#E4E4E7] p-6 z-10 animate-slide-up",
           maxWidths[maxWidth]
         )}
       >
-        <div className="flex items-start justify-between pb-4 border-b border-[#1C273C]">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E4E4E7]">
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+            <h3 className="text-base sm:text-lg font-extrabold text-[#0A0A0B] tracking-tight">
               {title}
             </h3>
             {description && (
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-zinc-500 mt-1">
                 {description}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white rounded-lg p-1.5 hover:bg-slate-800/80 transition-colors"
+            className="text-zinc-400 hover:text-[#0A0A0B] rounded-full p-1.5 hover:bg-zinc-100 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />

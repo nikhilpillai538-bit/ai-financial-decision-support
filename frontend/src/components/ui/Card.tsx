@@ -14,8 +14,8 @@ export function Card({
   return (
     <div
       className={cn(
-        "bg-[#111827] dark:bg-[#111827] border border-[#202D45] rounded-2xl shadow-lg transition-all duration-200 overflow-hidden relative group",
-        glow && "hover:border-cyan-500/40 hover:shadow-cyan-950/20",
+        "bg-white border border-[#E4E4E7] rounded-2xl shadow-[0_1px_2px_rgba(10,10,11,0.03),0_8px_24px_-12px_rgba(10,10,11,0.05)] transition-all duration-200 overflow-hidden relative",
+        glow && "hover:border-zinc-300 hover:shadow-[0_4px_20px_-8px_rgba(10,10,11,0.09)]",
         className
       )}
       {...props}
@@ -33,7 +33,7 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "px-5 py-4 sm:px-6 sm:py-5 border-b border-[#1C273C] bg-[#141C2E]/50 flex flex-col justify-between gap-1",
+        "px-5 py-4 sm:px-6 border-b border-[#E4E4E7] bg-white flex flex-col justify-between gap-1",
         className
       )}
       {...props}
@@ -51,7 +51,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        "text-base sm:text-lg font-bold tracking-tight text-white flex items-center gap-2",
+        "text-sm sm:text-base font-bold tracking-tight text-[#0A0A0B] flex items-center gap-2",
         className
       )}
       {...props}
@@ -69,7 +69,7 @@ export function CardDescription({
   return (
     <p
       className={cn(
-        "text-xs sm:text-sm text-slate-400 font-normal leading-relaxed",
+        "text-xs text-zinc-500 font-normal leading-relaxed",
         className
       )}
       {...props}
@@ -99,7 +99,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "px-5 py-3.5 sm:px-6 sm:py-4 border-t border-[#1C273C] flex items-center bg-[#0F1624]/60",
+        "px-5 py-3.5 sm:px-6 border-t border-[#E4E4E7] flex items-center bg-[#FBFBFA]",
         className
       )}
       {...props}

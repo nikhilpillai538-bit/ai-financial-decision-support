@@ -278,34 +278,34 @@ export default function PortfolioPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#1A263D]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0A0B]">
             Portfolio Management & Assets
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-zinc-500 mt-1 font-normal">
             Active holdings, multi-asset allocation analysis, and live valuation.
           </p>
         </div>
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <Button
             variant="outline"
             size="sm"
             disabled={!selectedPortfolioId || isSyncingPrices}
             onClick={handleSyncLivePrices}
             isLoading={isSyncingPrices}
-            className="gap-1.5 border-[#202D45] text-slate-300 hover:text-white"
+            className="gap-1.5"
           >
-            <Zap className="w-3.5 h-3.5 text-amber-400" />
+            <Zap className="w-3.5 h-3.5 text-amber-600" />
             <span>Sync Live Prices</span>
           </Button>
           <Button
-            variant="secondary"
+            variant="outline"
             size="sm"
             onClick={() => setIsCreatePortOpen(true)}
             className="gap-1.5"
           >
-            <Briefcase className="w-3.5 h-3.5 text-cyan-400" />
+            <Briefcase className="w-3.5 h-3.5 text-[#0A0A0B]" />
             <span>New Portfolio</span>
           </Button>
           <Button
@@ -313,7 +313,7 @@ export default function PortfolioPage() {
             size="sm"
             disabled={!selectedPortfolioId}
             onClick={() => setIsAddHoldingOpen(true)}
-            className="gap-1.5 shadow-md shadow-cyan-950/40"
+            className="gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Position</span>
@@ -324,14 +324,14 @@ export default function PortfolioPage() {
       {error && <ErrorBanner message={error} onRetry={fetchInitialData} />}
 
       {syncNotification && (
-        <div className="p-3.5 rounded-xl border border-emerald-800/80 bg-emerald-950/50 text-emerald-200 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-xs animate-fade-in">
+        <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-xs animate-fade-in">
           <div className="flex items-center gap-2.5 font-medium">
-            <Zap className="w-4 h-4 text-emerald-400 shrink-0" />
+            <Zap className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{syncNotification}</span>
           </div>
           <button
             onClick={() => setSyncNotification(null)}
-            className="text-xs font-bold text-emerald-300 hover:text-white px-2 py-1 rounded-md bg-emerald-900/50"
+            className="text-xs font-bold text-emerald-800 hover:text-emerald-950 px-2.5 py-1 rounded-full bg-white border border-emerald-200"
           >
             Dismiss
           </button>
@@ -345,10 +345,10 @@ export default function PortfolioPage() {
             <button
               key={p.id}
               onClick={() => handleSelectPortfolio(p.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 ${
                 selectedPortfolioId === p.id
-                  ? "bg-gradient-to-r from-cyan-500 to-teal-500 text-slate-950 shadow-md shadow-cyan-950/30"
-                  : "bg-[#111827] text-slate-300 border border-[#202D45] hover:bg-[#162134] hover:text-white"
+                  ? "bg-[#0A0A0B] text-white"
+                  : "bg-white text-zinc-600 border border-[#E4E4E7] hover:text-[#0A0A0B]"
               }`}
             >
               {p.name} ({p.base_currency})
@@ -359,9 +359,9 @@ export default function PortfolioPage() {
 
       {/* Unpriced Holdings Alert */}
       {valuation && valuation.unpriced_holdings_count > 0 && (
-        <div className="p-3.5 sm:p-4 rounded-xl border border-amber-800/70 bg-amber-950/40 text-amber-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+        <div className="p-3.5 sm:p-4 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
             <span className="font-medium leading-relaxed">
               {valuation.unpriced_holdings_count} position(s) currently unpriced in market quotes. Valuations compute known price feeds.
             </span>
@@ -371,9 +371,9 @@ export default function PortfolioPage() {
             size="sm"
             onClick={handleSyncLivePrices}
             isLoading={isSyncingPrices}
-            className="border-amber-800/80 text-amber-300 hover:text-white hover:bg-amber-900/40 gap-1.5 shrink-0 self-start sm:self-auto"
+            className="border-amber-300 text-amber-900 hover:bg-amber-100 gap-1.5 shrink-0 self-start sm:self-auto"
           >
-            <Zap className="w-3.5 h-3.5 text-amber-400" />
+            <Zap className="w-3.5 h-3.5 text-amber-600" />
             <span>Fetch Yahoo Quotes</span>
           </Button>
         </div>
@@ -385,7 +385,7 @@ export default function PortfolioPage() {
           title="Total Portfolio Value"
           value={formatCurrency(valuation?.total_value, valuation?.currency || "INR")}
           subtitle={`Valued as of ${formatDate(valuation?.valued_at)}`}
-          icon={<DollarSign className="w-5 h-5 text-cyan-400" />}
+          icon={<DollarSign className="w-4 h-4" />}
           variant="brand"
         />
 
@@ -393,7 +393,7 @@ export default function PortfolioPage() {
           title="Cost Basis (Invested)"
           value={formatCurrency(valuation?.cost_basis, valuation?.currency || "INR")}
           subtitle="Total acquisition cost across positions"
-          icon={<Briefcase className="w-5 h-5 text-slate-300" />}
+          icon={<Briefcase className="w-4 h-4" />}
           variant="default"
         />
 
@@ -407,7 +407,7 @@ export default function PortfolioPage() {
               ? `Return: ${formatPercentage(valuation.unrealized_gain_loss_percentage, { showPlusSign: true })}`
               : "—"
           }
-          icon={<TrendingUp className="w-5 h-5 text-emerald-400" />}
+          icon={<TrendingUp className="w-4 h-4" />}
           variant={parseFloat(valuation?.unrealized_gain_loss || "0") >= 0 ? "success" : "danger"}
         />
 
@@ -415,7 +415,7 @@ export default function PortfolioPage() {
           title="Max Allocation Drift"
           value={allocation?.max_drift ? formatPercentage(parseFloat(allocation.max_drift) * 100) : "0.00%"}
           subtitle={allocation?.has_target ? "Measured against policy target" : "No target allocation configured"}
-          icon={<PieChart className="w-5 h-5 text-teal-400" />}
+          icon={<PieChart className="w-4 h-4" />}
           variant="default"
         />
       </div>
@@ -439,13 +439,13 @@ export default function PortfolioPage() {
           </CardHeader>
           <CardContent>
             {(!allocation?.allocations || allocation.allocations.length === 0) ? (
-              <div className="py-8 text-center text-xs text-slate-400">
+              <div className="py-8 text-center text-xs text-zinc-500">
                 No asset allocation data available for this portfolio. Add holdings to compute weights.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#0C121F] text-slate-400 uppercase tracking-wider text-[11px] font-bold border-y border-[#1C273C]">
+                  <thead className="bg-[#FBFBFA] text-zinc-500 uppercase tracking-wider text-[11px] font-bold border-y border-[#E4E4E7]">
                     <tr>
                       <th className="py-2.5 px-3">Asset Class</th>
                       <th className="py-2.5 px-3 text-right">Actual Weight</th>
@@ -454,19 +454,19 @@ export default function PortfolioPage() {
                       <th className="py-2.5 px-3 text-center">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#1C273C]">
+                  <tbody className="divide-y divide-[#E4E4E7]">
                     {allocation.allocations.map((a, idx) => (
-                      <tr key={idx} className="hover:bg-[#141C2C]/50 transition-colors">
-                        <td className="py-2.5 px-3 font-semibold capitalize text-white">
+                      <tr key={idx} className="hover:bg-zinc-50 transition-colors">
+                        <td className="py-2.5 px-3 font-semibold capitalize text-[#0A0A0B]">
                           {a.asset_class.replace("_", " ")}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-semibold font-mono text-cyan-300">
+                        <td className="py-2.5 px-3 text-right font-semibold font-mono text-[#0A0A0B]">
                           {formatPercentage(parseFloat(a.actual_weight) * 100)}
                         </td>
-                        <td className="py-2.5 px-3 text-right text-slate-400 font-mono">
+                        <td className="py-2.5 px-3 text-right text-zinc-500 font-mono">
                           {formatPercentage(parseFloat(a.target_weight) * 100)}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-semibold font-mono text-slate-200">
+                        <td className="py-2.5 px-3 text-right font-semibold font-mono text-zinc-700">
                           {formatPercentage(parseFloat(a.variance) * 100, { showPlusSign: true })}
                         </td>
                         <td className="py-2.5 px-3 text-center">
@@ -524,7 +524,7 @@ export default function PortfolioPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#0C121F] text-slate-400 uppercase tracking-wider text-[11px] font-bold border-y border-[#1C273C]">
+                <thead className="bg-[#FBFBFA] text-zinc-500 uppercase tracking-wider text-[11px] font-bold border-y border-[#E4E4E7]">
                   <tr>
                     <th className="py-3 px-4">Instrument</th>
                     <th className="py-3 px-4">Asset Class</th>
@@ -534,7 +534,7 @@ export default function PortfolioPage() {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1C273C]">
+                <tbody className="divide-y divide-[#E4E4E7]">
                   {holdings.map((h) => {
                     const asset = h.asset || assets.find((a) => a.id === h.asset_id);
                     const symbol = asset?.symbol || (h as any).asset_symbol;
@@ -542,31 +542,31 @@ export default function PortfolioPage() {
                     const assetClass = asset?.asset_class || (h as any).asset_class || "—";
                     const curr = asset?.currency || (h as any).currency || "INR";
                     return (
-                      <tr key={h.id} className="hover:bg-[#141C2C]/50 transition-colors">
+                      <tr key={h.id} className="hover:bg-zinc-50 transition-colors">
                         <td className="py-3 px-4">
-                          <div className="font-semibold text-white">
+                          <div className="font-semibold text-[#0A0A0B]">
                             {symbol || name}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate max-w-xs">
+                          <div className="text-[10px] text-zinc-500 truncate max-w-xs">
                             {name}
                           </div>
                         </td>
                         <td className="py-3 px-4">
                           <Badge variant="outline">{assetClass}</Badge>
                         </td>
-                        <td className="py-3 px-4 text-right font-medium font-mono text-slate-200">{h.quantity}</td>
-                        <td className="py-3 px-4 text-right text-slate-300 font-mono">
+                        <td className="py-3 px-4 text-right font-medium font-mono text-zinc-800">{h.quantity}</td>
+                        <td className="py-3 px-4 text-right text-zinc-600 font-mono">
                           {formatCurrency(h.average_purchase_price, curr)}
                         </td>
-                        <td className="py-3 px-4 text-right font-semibold font-mono text-cyan-300">
+                        <td className="py-3 px-4 text-right font-semibold font-mono text-[#0A0A0B]">
                           {h.current_price
                             ? formatCurrency(h.current_price, curr)
-                            : <span className="text-amber-400 font-normal">Unpriced</span>}
+                            : <span className="text-amber-600 font-normal">Unpriced</span>}
                         </td>
                         <td className="py-3 px-4 text-right">
                           <button
                             onClick={() => handleDeleteHolding(h.id)}
-                            className="text-slate-400 hover:text-rose-400 p-1 transition-colors"
+                            className="text-zinc-400 hover:text-rose-600 p-1 transition-colors"
                             title="Remove position"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -592,7 +592,7 @@ export default function PortfolioPage() {
         <form onSubmit={handleAddHolding} className="space-y-4">
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              <label className="text-[11px] font-bold text-zinc-600 uppercase tracking-wider">
                 Asset Instrument
               </label>
               <button
@@ -601,7 +601,7 @@ export default function PortfolioPage() {
                   setIsAddHoldingOpen(false);
                   setIsCreateAssetOpen(true);
                 }}
-                className="text-[11px] text-cyan-400 font-bold hover:underline"
+                className="text-[11px] text-[#0A0A0B] font-bold hover:underline"
               >
                 + Create Custom Instrument
               </button>
@@ -609,12 +609,12 @@ export default function PortfolioPage() {
             <select
               value={holdingAssetId}
               onChange={(e) => setHoldingAssetId(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#0E1524] border border-[#202D45] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-400"
+              className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B]"
               required
             >
-              <option value="" className="bg-[#0E1524] text-slate-400">Select an asset...</option>
+              <option value="">Select an asset...</option>
               {assets.map((a) => (
-                <option key={a.id} value={a.id} className="bg-[#0E1524] text-white">
+                <option key={a.id} value={a.id}>
                   {a.symbol ? `${a.symbol} — ` : ""}{a.name} ({a.asset_class})
                 </option>
               ))}
@@ -644,7 +644,7 @@ export default function PortfolioPage() {
             />
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-zinc-600 uppercase tracking-wider">
                   Current Price
                 </label>
                 {holdingAssetId && assets.find((a) => a.id === holdingAssetId)?.symbol && (
@@ -655,9 +655,9 @@ export default function PortfolioPage() {
                       if (sym) handleLookupQuote(sym);
                     }}
                     disabled={isLookingUpQuote}
-                    className="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                    className="text-[11px] font-bold text-[#0A0A0B] hover:underline flex items-center gap-1"
                   >
-                    <Zap className="w-3 h-3 text-amber-400" />
+                    <Zap className="w-3 h-3 text-amber-600" />
                     <span>{isLookingUpQuote ? "Fetching..." : "Live Price"}</span>
                   </button>
                 )}
@@ -720,13 +720,13 @@ export default function PortfolioPage() {
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-bold text-zinc-600 uppercase tracking-wider mb-1.5">
                 Asset Class
               </label>
               <select
                 value={assetClass}
                 onChange={(e) => setAssetClass(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100"
+                className="w-full px-3 py-2 text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B]"
               >
                 <option value="equity">Equity</option>
                 <option value="debt">Debt / Fixed Income</option>
@@ -739,13 +739,13 @@ export default function PortfolioPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-bold text-zinc-600 uppercase tracking-wider mb-1.5">
                 Currency
               </label>
               <select
                 value={assetCurrency}
                 onChange={(e) => setAssetCurrency(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100"
+                className="w-full px-3 py-2 text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B]"
               >
                 <option value="INR">INR (₹)</option>
                 <option value="USD">USD ($)</option>
@@ -801,13 +801,13 @@ export default function PortfolioPage() {
           />
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-[11px] font-bold text-zinc-600 uppercase tracking-wider mb-1.5">
               Base Currency
             </label>
             <select
               value={portCurrency}
               onChange={(e) => setPortCurrency(e.target.value)}
-              className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-900 dark:text-slate-100"
+              className="w-full px-3 py-2 text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B]"
             >
               <option value="INR">INR (₹)</option>
               <option value="USD">USD ($)</option>

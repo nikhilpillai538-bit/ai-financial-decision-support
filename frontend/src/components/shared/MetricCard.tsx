@@ -26,66 +26,66 @@ export function MetricCard({
   className,
 }: MetricCardProps) {
   const iconBg: Record<string, string> = {
-    default: "bg-[#182336] text-slate-300 border border-[#273855]",
-    success: "bg-emerald-950/60 text-emerald-400 border border-emerald-800/70",
-    danger: "bg-rose-950/60 text-rose-400 border border-rose-800/70",
-    warning: "bg-amber-950/60 text-amber-400 border border-amber-800/70",
-    brand: "bg-cyan-950/60 text-cyan-400 border border-cyan-800/70",
-    cyan: "bg-cyan-950/60 text-cyan-400 border border-cyan-800/70",
+    default: "bg-zinc-100 text-zinc-700 border border-zinc-200",
+    success: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    danger: "bg-rose-50 text-rose-700 border border-rose-200",
+    warning: "bg-amber-50 text-amber-700 border border-amber-200",
+    brand: "bg-[#0A0A0B] text-white border border-[#0A0A0B]",
+    cyan: "bg-[#0A0A0B] text-white border border-[#0A0A0B]",
   };
 
   const topBorderGlow: Record<string, string> = {
-    default: "before:bg-slate-700",
+    default: "before:bg-zinc-200",
     success: "before:bg-emerald-500",
     danger: "before:bg-rose-500",
     warning: "before:bg-amber-500",
-    brand: "before:bg-gradient-to-r before:from-cyan-400 before:to-teal-400",
-    cyan: "before:bg-gradient-to-r before:from-cyan-400 before:to-teal-400",
+    brand: "before:bg-[#0A0A0B]",
+    cyan: "before:bg-[#0A0A0B]",
   };
 
   return (
     <Card
       className={cn(
-        "relative transition-all duration-200 hover:shadow-xl hover:-translate-y-0.5 overflow-hidden",
+        "relative transition-all duration-200 hover:border-zinc-300 overflow-hidden",
         "before:content-[''] before:absolute before:top-0 before:left-0 before:right-0 before:h-[2px]",
         topBorderGlow[variant],
         className
       )}
     >
-      <CardContent className="p-5 sm:p-6">
+      <CardContent className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-1.5 flex-1 min-w-0">
-            <p className="text-[11px] font-bold text-slate-400 tracking-wider uppercase">
+            <p className="text-[11px] font-bold text-zinc-500 tracking-wider uppercase">
               {title}
             </p>
-            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white truncate">
+            <div className="text-xl sm:text-[22px] font-mono font-bold tracking-tight text-[#0A0A0B] tabular-nums whitespace-nowrap">
               {value}
             </div>
           </div>
           {icon && (
-            <div className={cn("p-2.5 sm:p-3 rounded-xl flex items-center justify-center shrink-0 shadow-sm", iconBg[variant])}>
+            <div className={cn("p-2.5 rounded-xl flex items-center justify-center shrink-0", iconBg[variant])}>
               {icon}
             </div>
           )}
         </div>
 
         {(subtitle || trend) && (
-          <div className="mt-3.5 pt-3 border-t border-[#1C273C] flex items-center text-xs text-slate-400 gap-2 flex-wrap">
+          <div className="mt-3 pt-3 border-t border-[#E4E4E7] flex items-center text-xs text-zinc-500 gap-2 flex-wrap">
             {trend && (
               <span
                 className={cn(
-                  "font-bold px-2 py-0.5 rounded-md text-[10px] inline-flex items-center",
+                  "font-bold px-2 py-0.5 rounded-full text-[10px] inline-flex items-center border",
                   trend.isPositive
-                    ? "text-emerald-300 bg-emerald-950/60 border border-emerald-800/60"
-                    : "text-rose-300 bg-rose-950/60 border border-rose-800/60"
+                    ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                    : "text-rose-700 bg-rose-50 border-rose-200"
                 )}
               >
                 {trend.value}
               </span>
             )}
-            {trend?.label && <span className="font-medium text-slate-400">{trend.label}</span>}
-            {trend && subtitle && <span className="text-slate-600">•</span>}
-            {subtitle && <span className="font-normal text-slate-400 truncate">{subtitle}</span>}
+            {trend?.label && <span className="font-medium text-zinc-600">{trend.label}</span>}
+            {trend && subtitle && <span className="text-zinc-300">•</span>}
+            {subtitle && <span className="font-normal text-zinc-500 truncate">{subtitle}</span>}
           </div>
         )}
       </CardContent>

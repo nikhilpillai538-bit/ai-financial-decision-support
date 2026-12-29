@@ -170,12 +170,12 @@ export default function TransactionsPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#1A263D]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#E4E4E7]">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0A0A0B]">
             Transactions Ledger
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-zinc-500 mt-1 font-normal">
             Log financial activities, categorize transactions, and import statements into the verified store.
           </p>
         </div>
@@ -184,16 +184,16 @@ export default function TransactionsPage() {
             variant="outline"
             size="sm"
             onClick={() => setIsImportModalOpen(true)}
-            className="gap-1.5 border-[#202D45] text-slate-300 hover:text-white"
+            className="gap-1.5"
           >
-            <Upload className="w-3.5 h-3.5 text-cyan-400" />
+            <Upload className="w-3.5 h-3.5 text-[#0A0A0B]" />
             <span>Import CSV</span>
           </Button>
           <Button
             variant="primary"
             size="sm"
             onClick={() => setIsAddModalOpen(true)}
-            className="gap-1.5 shadow-md shadow-cyan-950/40"
+            className="gap-1.5"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Transaction</span>
@@ -208,26 +208,26 @@ export default function TransactionsPage() {
         <CardContent className="p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row items-center gap-3">
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-3 text-zinc-400" />
               <input
                 type="text"
                 placeholder="Search by description, category, or amount..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-[#0E1524] border border-[#202D45] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-400 transition-all text-white placeholder:text-slate-400"
+                className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B] transition-all text-[#0A0A0B] placeholder:text-zinc-400"
               />
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <Filter className="w-4 h-4 text-slate-400 shrink-0" />
+              <Filter className="w-4 h-4 text-zinc-400 shrink-0" />
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="px-3.5 py-2 text-xs sm:text-sm bg-[#0E1524] border border-[#202D45] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-400 w-full sm:w-56 text-slate-200 font-medium"
+                className="px-3.5 py-2 text-xs sm:text-sm bg-white border border-zinc-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B] w-full sm:w-56 text-[#0A0A0B] font-medium"
               >
-                <option value="" className="bg-[#0E1524] text-slate-400">All Categories</option>
+                <option value="">All Categories</option>
                 {CATEGORIES.map((c) => (
-                  <option key={c} value={c} className="bg-[#0E1524] text-white">
+                  <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
@@ -239,7 +239,7 @@ export default function TransactionsPage() {
 
       {/* Transactions Table */}
       <Card>
-        <CardHeader className="py-4 px-5 sm:px-6 flex flex-row items-center justify-between border-b border-[#1C273C]">
+        <CardHeader className="py-4 px-5 sm:px-6 flex flex-row items-center justify-between border-b border-[#E4E4E7]">
           <div>
             <CardTitle>Transaction Ledger</CardTitle>
             <CardDescription>
@@ -264,7 +264,7 @@ export default function TransactionsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs sm:text-sm text-left">
-                <thead className="bg-[#0C121F] text-slate-400 uppercase tracking-wider text-[11px] font-bold border-y border-[#1C273C]">
+                <thead className="bg-[#FBFBFA] text-zinc-500 uppercase tracking-wider text-[11px] font-bold border-y border-[#E4E4E7]">
                   <tr>
                     <th className="py-3 px-5 sm:px-6">Date</th>
                     <th className="py-3 px-5 sm:px-6">Description</th>
@@ -274,13 +274,13 @@ export default function TransactionsPage() {
                     <th className="py-3 px-5 sm:px-6 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#1C273C]">
+                <tbody className="divide-y divide-[#E4E4E7]">
                   {filteredTransactions.map((tx) => (
-                    <tr key={tx.id} className="hover:bg-[#141C2C]/50 transition-colors">
-                      <td className="py-3.5 px-5 sm:px-6 text-slate-400 font-mono text-xs whitespace-nowrap">
+                    <tr key={tx.id} className="hover:bg-zinc-50 transition-colors">
+                      <td className="py-3.5 px-5 sm:px-6 text-zinc-500 font-mono text-xs whitespace-nowrap">
                         {formatDate(tx.date)}
                       </td>
-                      <td className="py-3.5 px-5 sm:px-6 font-semibold text-white max-w-sm truncate">
+                      <td className="py-3.5 px-5 sm:px-6 font-semibold text-[#0A0A0B] max-w-sm truncate">
                         {tx.description}
                       </td>
                       <td className="py-3.5 px-5 sm:px-6">
@@ -292,10 +292,10 @@ export default function TransactionsPage() {
                         </Badge>
                       </td>
                       <td
-                        className={`py-3.5 px-5 sm:px-6 text-right font-bold text-xs sm:text-sm font-mono whitespace-nowrap ${
+                        className={`py-3.5 px-5 sm:px-6 text-right font-bold text-xs sm:text-sm font-mono whitespace-nowrap tabular-nums ${
                           tx.transaction_type === "income"
-                            ? "text-emerald-400"
-                            : "text-slate-100"
+                            ? "text-emerald-700"
+                            : "text-rose-600"
                         }`}
                       >
                         {tx.transaction_type === "income" ? "+" : "-"}
@@ -304,7 +304,7 @@ export default function TransactionsPage() {
                       <td className="py-3.5 px-5 sm:px-6 text-right">
                         <button
                           onClick={() => handleDeleteTransaction(tx.id)}
-                          className="text-slate-400 hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-950/30 transition-colors"
+                          className="text-zinc-400 hover:text-rose-600 p-1.5 rounded-lg hover:bg-rose-50 transition-colors"
                           title="Delete transaction"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -336,16 +336,16 @@ export default function TransactionsPage() {
               required
             />
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-[11px] font-bold text-zinc-600 uppercase tracking-wider mb-1.5">
                 Type
               </label>
               <select
                 value={txType}
                 onChange={(e) => setTxType(e.target.value as TransactionType)}
-                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#0E1524] border border-[#202D45] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-400 font-medium"
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B] font-medium"
               >
-                <option value="expense" className="bg-[#0E1524] text-white">Expense</option>
-                <option value="income" className="bg-[#0E1524] text-white">Income</option>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
               </select>
             </div>
           </div>
@@ -362,16 +362,16 @@ export default function TransactionsPage() {
               required
             />
             <div>
-              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-zinc-600 uppercase tracking-wider mb-1.5">
                 Category
               </label>
               <select
                 value={txCategory}
                 onChange={(e) => setTxCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-[#0E1524] border border-[#202D45] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/20 focus:border-cyan-400 font-medium"
+                className="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-white border border-zinc-300 rounded-xl text-[#0A0A0B] focus:outline-none focus:ring-2 focus:ring-[#0A0A0B]/10 focus:border-[#0A0A0B] font-medium"
               >
                 {CATEGORIES.map((c) => (
-                  <option key={c} value={c} className="bg-[#0E1524] text-white">
+                  <option key={c} value={c}>
                     {c}
                   </option>
                 ))}
@@ -414,27 +414,27 @@ export default function TransactionsPage() {
           {importError && <ErrorBanner message={importError} />}
 
           {importResult && (
-            <div className="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-800/80 text-emerald-200 text-xs space-y-2 animate-fade-in">
-              <div className="flex items-center gap-1.5 font-bold text-emerald-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-2 animate-fade-in">
+              <div className="flex items-center gap-1.5 font-bold text-emerald-800">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>CSV Processing Complete</span>
               </div>
               <div className="grid grid-cols-3 gap-2 text-center pt-1 font-mono">
-                <div className="bg-[#0E1524] p-2 rounded-lg border border-[#202D45]">
-                  <span className="block text-slate-400 text-[10px] uppercase">Total</span>
-                  <span className="font-bold text-white text-sm">{importResult.total_rows}</span>
+                <div className="bg-white p-2 rounded-lg border border-emerald-200">
+                  <span className="block text-zinc-500 text-[10px] uppercase">Total</span>
+                  <span className="font-bold text-[#0A0A0B] text-sm">{importResult.total_rows}</span>
                 </div>
-                <div className="bg-[#0E1524] p-2 rounded-lg border border-[#202D45]">
-                  <span className="block text-emerald-400 text-[10px] uppercase">Imported</span>
-                  <span className="font-bold text-emerald-400 text-sm">{importResult.imported_count}</span>
+                <div className="bg-white p-2 rounded-lg border border-emerald-200">
+                  <span className="block text-emerald-700 text-[10px] uppercase">Imported</span>
+                  <span className="font-bold text-emerald-700 text-sm">{importResult.imported_count}</span>
                 </div>
-                <div className="bg-[#0E1524] p-2 rounded-lg border border-[#202D45]">
-                  <span className="block text-amber-400 text-[10px] uppercase">Duplicates</span>
-                  <span className="font-bold text-amber-400 text-sm">{importResult.duplicate_count}</span>
+                <div className="bg-white p-2 rounded-lg border border-emerald-200">
+                  <span className="block text-amber-700 text-[10px] uppercase">Duplicates</span>
+                  <span className="font-bold text-amber-700 text-sm">{importResult.duplicate_count}</span>
                 </div>
               </div>
               {importResult.errors && importResult.errors.length > 0 && (
-                <div className="text-rose-400 pt-1 text-[11px]">
+                <div className="text-rose-700 pt-1 text-[11px]">
                   <p className="font-semibold">Skipped / Error Rows:</p>
                   <ul className="list-disc pl-4 space-y-0.5 max-h-24 overflow-y-auto">
                     {importResult.errors.map((err, idx) => (
@@ -446,21 +446,21 @@ export default function TransactionsPage() {
             </div>
           )}
 
-          <div className="border border-dashed border-[#23324C] rounded-2xl p-6 text-center space-y-3 bg-[#0D1422]/60">
-            <Upload className="w-8 h-8 text-cyan-400 mx-auto" />
+          <div className="border border-dashed border-zinc-300 rounded-2xl p-6 text-center space-y-3 bg-[#FBFBFA]">
+            <Upload className="w-8 h-8 text-[#0A0A0B] mx-auto" />
             <input
               type="file"
               accept=".csv"
               onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-              className="w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-950/80 file:text-cyan-300 hover:file:bg-cyan-900/80 cursor-pointer"
+              className="w-full text-xs text-zinc-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#0A0A0B] file:text-white hover:file:bg-zinc-800 cursor-pointer"
             />
-            <div className="text-[11px] text-slate-400 space-y-1.5">
-              <p>Expected columns: <code className="font-mono bg-[#111827] border border-[#202D45] px-1.5 py-0.5 rounded text-cyan-300">date, description, amount, transaction_type, category</code></p>
+            <div className="text-[11px] text-zinc-500 space-y-1.5">
+              <p>Expected columns: <code className="font-mono bg-white border border-[#E4E4E7] px-1.5 py-0.5 rounded text-[#0A0A0B]">date, description, amount, transaction_type, category</code></p>
               <div className="pt-1">
                 <button
                   type="button"
                   onClick={downloadSampleCSV}
-                  className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-bold text-xs hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[#0A0A0B] hover:text-zinc-700 font-bold text-xs hover:underline"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Download Sample CSV Template</span>

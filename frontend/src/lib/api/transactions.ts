@@ -64,7 +64,31 @@ export const transactionsApi = {
   },
 
   async getFinancialSummary(): Promise<FinancialSummary> {
-    return apiClient<FinancialSummary>("/transactions/summary");
+    const raw = await apiClient<any>("/transactions/summary");
+    const income = parseFloat(raw?.total_income ?? "0") || 0;
+    const expenses = parseFloat(raw?.total_expenses ?? "0") || 0;
+    const netNum =
+      raw?.net_savings !== undefined && raw?.net_savings !== null
+        ? parseFloat(raw.net_savings) || 0
+        : raw?.net_cash_flow !== undefined && raw?.net_cash_flow !== null
+        ? parseFloat(raw.net_cash_flow) || 0
+        : income - expenses;
+    const savingsRate =
+      raw?.savings_rate_percentage !== undefined && raw?.savings_rate_percentage !== null
+        ? String(raw.savings_rate_percentage)
+        : income > 0
+        ? ((netNum / income) * 100).toFixed(1)
+        : "0.0";
+
+    return {
+      ...raw,
+      total_income: String(raw?.total_income ?? "0"),
+      total_expenses: String(raw?.total_expenses ?? "0"),
+      net_savings: netNum.toFixed(2),
+      savings_rate_percentage: savingsRate,
+      category_breakdown: raw?.category_breakdown ?? {},
+      transaction_count: raw?.transaction_count ?? 0,
+    };
   },
 
   async importCSV(file: File): Promise<CSVImportResult> {

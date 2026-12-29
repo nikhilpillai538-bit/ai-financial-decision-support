@@ -103,16 +103,16 @@ export default function SettingsPage() {
   return (
     <div className="space-y-8 max-w-5xl animate-fadeIn">
       {/* Page Header */}
-      <div className="border-b border-[#202D45] pb-6">
+      <div className="border-b border-[#E4E4E7] pb-6">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0B]">
             Account Settings & System Diagnostics
           </h1>
-          <Badge variant="cyan" className="font-mono text-[10px] uppercase tracking-wider">
+          <Badge variant="default" className="font-mono text-[10px] uppercase tracking-wider">
             Configuration
           </Badge>
         </div>
-        <p className="text-sm text-slate-400 mt-1.5 font-normal">
+        <p className="text-sm text-zinc-500 mt-1.5 font-normal">
           Manage your authenticated identity, financial baseline parameters, and backend cluster telemetry.
         </p>
       </div>
@@ -128,45 +128,45 @@ export default function SettingsPage() {
       {/* User Account Details */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-white flex items-center gap-2">
-            <User className="w-4 h-4 text-cyan-400" />
+          <CardTitle className="text-base text-[#0A0A0B] flex items-center gap-2">
+            <User className="w-4 h-4 text-[#0A0A0B]" />
             Authenticated Identity
           </CardTitle>
-          <CardDescription className="text-xs text-slate-400">
+          <CardDescription className="text-xs text-zinc-500">
             Account credentials and cryptographic tenant boundary.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="p-3.5 bg-[#0A0F1D] rounded-xl border border-[#202D45]">
-              <span className="text-slate-400 block mb-0.5 text-[11px] font-medium uppercase tracking-wider">Email Address</span>
-              <span className="font-mono font-bold text-white text-sm">
+            <div className="p-3.5 bg-[#FBFBFA] rounded-xl border border-[#E4E4E7]">
+              <span className="text-zinc-500 block mb-0.5 text-[11px] font-medium uppercase tracking-wider">Email Address</span>
+              <span className="font-mono font-bold text-[#0A0A0B] text-sm">
                 {user?.email || "—"}
               </span>
             </div>
-            <div className="p-3.5 bg-[#0A0F1D] rounded-xl border border-[#202D45]">
-              <span className="text-slate-400 block mb-0.5 text-[11px] font-medium uppercase tracking-wider">Account Status</span>
+            <div className="p-3.5 bg-[#FBFBFA] rounded-xl border border-[#E4E4E7]">
+              <span className="text-zinc-500 block mb-0.5 text-[11px] font-medium uppercase tracking-wider">Account Status</span>
               <div className="flex items-center gap-2 mt-0.5">
                 <Badge variant={user?.is_active ? "success" : "danger"}>
                   {user?.is_active ? "Active" : "Inactive"}
                 </Badge>
-                <span className="text-slate-400 font-mono text-[11px]">
+                <span className="text-zinc-500 font-mono text-[11px]">
                   Registered {user?.created_at ? formatDate(user.created_at) : "—"}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="p-3.5 bg-cyan-950/30 rounded-xl border border-cyan-500/20 flex items-start gap-3">
-            <Shield className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
-            <div className="text-cyan-200">
+          <div className="p-3.5 bg-zinc-50 rounded-xl border border-[#E4E4E7] flex items-start gap-3">
+            <Shield className="w-4 h-4 text-[#0A0A0B] mt-0.5 shrink-0" />
+            <div className="text-zinc-700">
               <span className="font-semibold block mb-0.5">Cryptographic Tenant Data Boundary</span>
-              All personal financial transactions, portfolios, holdings, and AI decision threads are isolated under your tenant identifier (<code className="text-cyan-300 font-mono text-[11px]">{user?.id || "anonymous"}</code>).
+              All personal financial transactions, portfolios, holdings, and AI decision threads are isolated under your tenant identifier (<code className="text-[#0A0A0B] font-semibold font-mono text-[11px]">{user?.id || "anonymous"}</code>).
             </div>
           </div>
         </CardContent>
-        <CardFooter className="bg-[#0A0F1D] border-t border-[#202D45] justify-between">
-          <span className="text-[11px] text-slate-400 font-mono">
+        <CardFooter className="bg-[#FBFBFA] border-t border-[#E4E4E7] justify-between">
+          <span className="text-[11px] text-zinc-500 font-mono">
             Session active via cryptographic token in secure browser storage
           </span>
           <Button
@@ -184,11 +184,11 @@ export default function SettingsPage() {
       {/* Financial Profile Baseline */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-white flex items-center gap-2">
-            <Activity className="w-4 h-4 text-teal-400" />
+          <CardTitle className="text-base text-[#0A0A0B] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#0A0A0B]" />
             Financial Baseline Profile
           </CardTitle>
-          <CardDescription className="text-xs text-slate-400">
+          <CardDescription className="text-xs text-zinc-500">
             Override or configure default parameters used for emergency fund reserve runway and cash-flow projections.
           </CardDescription>
         </CardHeader>
@@ -225,19 +225,19 @@ export default function SettingsPage() {
       {/* Backend Diagnostics */}
       <Card>
         <CardHeader>
-          <CardTitle className="text-base text-white flex items-center gap-2">
-            <Server className="w-4 h-4 text-cyan-400" />
+          <CardTitle className="text-base text-[#0A0A0B] flex items-center gap-2">
+            <Server className="w-4 h-4 text-[#0A0A0B]" />
             Backend API Connectivity & Health
           </CardTitle>
-          <CardDescription className="text-xs text-slate-400">
+          <CardDescription className="text-xs text-zinc-500">
             Verify network connectivity and response latency to the FastAPI financial computation engine.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-[#0A0F1D] rounded-xl border border-[#202D45]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 bg-[#FBFBFA] rounded-xl border border-[#E4E4E7]">
             <div>
-              <span className="text-slate-400 block mb-0.5 text-[11px] uppercase font-semibold">Target API Host:</span>
-              <code className="text-cyan-300 font-mono text-xs">
+              <span className="text-zinc-500 block mb-0.5 text-[11px] uppercase font-semibold">Target API Host:</span>
+              <code className="text-[#0A0A0B] font-semibold font-mono text-xs">
                 {process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000"}
               </code>
             </div>
@@ -252,20 +252,20 @@ export default function SettingsPage() {
           </div>
 
           {pingResult && (
-            <div className="p-3.5 bg-[#0A0F1D] border border-[#202D45] rounded-xl space-y-2 font-mono">
+            <div className="p-3.5 bg-[#FBFBFA] border border-[#E4E4E7] rounded-xl space-y-2 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 font-sans text-xs">Health Endpoint:</span>
-                <span className="text-slate-200 text-xs">{pingResult.url}/health</span>
+                <span className="text-zinc-500 font-sans text-xs">Health Endpoint:</span>
+                <span className="text-[#0A0A0B] font-medium text-xs">{pingResult.url}/health</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 font-sans text-xs">Response Status:</span>
+                <span className="text-zinc-500 font-sans text-xs">Response Status:</span>
                 <Badge variant={pingResult.status.includes("200") ? "success" : "danger"}>
                   {pingResult.status}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 font-sans text-xs">Roundtrip Latency:</span>
-                <span className="text-cyan-300 text-xs font-bold">{pingResult.latencyMs} ms</span>
+                <span className="text-zinc-500 font-sans text-xs">Roundtrip Latency:</span>
+                <span className="text-[#0A0A0B] text-xs font-bold">{pingResult.latencyMs} ms</span>
               </div>
             </div>
           )}

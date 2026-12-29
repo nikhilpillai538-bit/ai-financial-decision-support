@@ -12,19 +12,19 @@ export function Badge({
   ...props
 }: BadgeProps) {
   const variants = {
-    default: "bg-[#162134] text-slate-300 border border-[#263753]",
-    success: "bg-emerald-950/60 text-emerald-300 border border-emerald-800/80",
-    warning: "bg-amber-950/60 text-amber-300 border border-amber-800/80",
-    danger: "bg-rose-950/60 text-rose-300 border border-rose-800/80",
-    info: "bg-cyan-950/60 text-cyan-300 border border-cyan-800/80",
-    cyan: "bg-cyan-950/60 text-cyan-300 border border-cyan-500/30",
-    outline: "border border-[#273855] text-slate-300 bg-transparent",
+    default: "bg-zinc-100 text-zinc-800 border border-zinc-200",
+    success: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+    warning: "bg-amber-50 text-amber-700 border border-amber-200",
+    danger: "bg-rose-50 text-rose-700 border border-rose-200",
+    info: "bg-zinc-100 text-zinc-800 border border-zinc-200",
+    cyan: "bg-zinc-900 text-white border border-zinc-900",
+    outline: "border border-[#E4E4E7] text-zinc-700 bg-white",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold leading-4 tracking-wide shrink-0",
+        "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold leading-4 tracking-wide shrink-0 whitespace-nowrap",
         variants[variant],
         className
       )}
